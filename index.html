@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhotoHire India | Hire Professional Photographers</title>
+  <meta name="description" content="PhotoHire India helps you hire top photographers across Indian cities for weddings, events, fashion and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="loader" class="loader-overlay">
+    <div class="loader-ring"></div>
+    <p>Loading PhotoHire India...</p>
+  </div>
+
+  <header class="navbar" id="navbar">
+    <div class="container nav-wrap">
+      <a href="#home" class="logo">PhotoHire <span>India</span></a>
+      <nav id="navMenu" class="nav-menu">
+        <a href="#home">Home</a>
+        <a href="#photographers">Photographers</a>
+        <a href="#services">Services</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle dark mode">🌙</button>
+        <button id="themePaletteToggle" class="icon-btn" aria-label="Theme color switcher">🎨</button>
+        <button class="icon-btn" aria-label="Notifications">🔔</button>
+        <button id="loginOpenBtn" class="btn btn-ghost">Login</button>
+        <button id="registerOpenBtn" class="btn btn-primary">Register</button>
+        <button id="hamburger" class="hamburger" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <aside id="themePalette" class="theme-palette">
+    <p>Choose Accent</p>
+    <div class="palette-swatches">
+      <button class="swatch" data-color="#7c4dff" style="background:#7c4dff"></button>
+      <button class="swatch" data-color="#ff4da6" style="background:#ff4da6"></button>
+      <button class="swatch" data-color="#1f8ef1" style="background:#1f8ef1"></button>
+      <button class="swatch" data-color="#00b894" style="background:#00b894"></button>
+    </div>
+  </aside>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="container hero-content">
+        <p class="hero-chip">India's Premium Photography Booking Platform</p>
+        <h1>Hire Professional Photographers Across India</h1>
+        <p class="typewriter">Best for <span id="typedText"></span></p>
+        <p class="hero-sub">Book verified experts for weddings, fashion, corporate events, travel stories and cinematic shoots in top Indian cities.</p>
+        <div class="hero-search">
+          <input id="citySearch" type="text" placeholder="Search by city (e.g. Mumbai)" />
+          <input id="eventSearch" type="text" placeholder="Search by event type (e.g. Wedding)" />
+          <button id="heroSearchBtn" class="btn btn-primary">Book Photographer</button>
+          <a href="#services" class="btn btn-secondary">Explore Services</a>
+        </div>
+        <a href="#stats" class="scroll-down">Scroll ↓</a>
+      </div>
+      <div class="floating f1"></div>
+      <div class="floating f2"></div>
+      <div class="floating f3"></div>
+    </section>
+
+    <section id="stats" class="section">
+      <div class="container stats-grid">
+        <article class="glass stat-card"><h3 data-target="5000">0</h3><p>Photographers</p></article>
+        <article class="glass stat-card"><h3 data-target="100">0</h3><p>Cities</p></article>
+        <article class="glass stat-card"><h3 data-target="50000">0</h3><p>Events Covered</p></article>
+        <article class="glass stat-card"><h3 data-target="4.9">0</h3><p>Star Rating</p></article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Photographer of the Week</h2>
+          <p>Featured talent handpicked based on customer love and consistency.</p>
+        </div>
+        <div id="photographerWeek" class="glass spotlight-card"></div>
+      </div>
+    </section>
+
+    <section id="photographers" class="section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Find Your Photographer</h2>
+          <p>Filter and compare trusted photographers by city, budget, rating and specialty.</p>
+        </div>
+
+        <div class="filters glass">
+          <input id="globalSearch" type="text" placeholder="Search photographers..." autocomplete="off" />
+          <div id="searchSuggestions" class="suggestions"></div>
+          <select id="cityFilter"><option value="">All Cities</option></select>
+          <select id="budgetFilter">
+            <option value="">All Budgets</option>
+            <option value="low">Below ₹25,000</option>
+            <option value="mid">₹25,000 - ₹60,000</option>
+            <option value="high">Above ₹60,000</option>
+          </select>
+          <select id="ratingFilter">
+            <option value="">All Ratings</option>
+            <option value="4.8">4.8+</option>
+            <option value="4.5">4.5+</option>
+            <option value="4.0">4.0+</option>
+          </select>
+          <select id="eventFilter"><option value="">All Specialties</option></select>
+          <select id="sortBy">
+            <option value="">Sort By</option>
+            <option value="priceAsc">Price Low to High</option>
+            <option value="priceDesc">Price High to Low</option>
+            <option value="ratingDesc">Rating High to Low</option>
+            <option value="expDesc">Experience</option>
+          </select>
+        </div>
+
+        <div id="compareBar" class="compare-bar hidden"></div>
+        <div id="photographerGrid" class="photographer-grid"></div>
+      </div>
+    </section>
+
+    <section id="dashboard" class="section">
+      <div class="container">
+        <div class="section-title">
+          <h2>User Dashboard</h2>
+          <p>Your personal hub for bookings, favorites and profile settings.</p>
+        </div>
+        <div class="dashboard-grid">
+          <article class="glass"><h3>My Bookings</h3><ul id="myBookings"></ul></article>
+          <article class="glass"><h3>Saved Photographers</h3><ul id="savedPhotographers"></ul></article>
+          <article class="glass"><h3>Recently Viewed</h3><ul id="recentlyViewed"></ul></article>
+          <article class="glass"><h3>Recent Searches</h3><ul id="recentSearches"></ul></article>
+          <article class="glass"><h3>Profile Settings</h3><div id="profileSettings"></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section">
+      <div class="container">
+        <div class="section-title"><h2>Services</h2><p>Book every major photography category with verified experts.</p></div>
+        <div id="servicesGrid" class="service-grid"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-title"><h2>Featured Cities</h2><p>Top cities where photographers are in highest demand.</p></div>
+        <div id="citiesGrid" class="cities-grid"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-title"><h2>Trending Photographers</h2><p>Most viewed and highly booked creators this month.</p></div>
+        <div id="trendingGrid" class="trending-grid"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-title"><h2>Event Countdown</h2><p>Wedding season special slots close in:</p></div>
+        <div id="countdown" class="glass countdown"></div>
+      </div>
+    </section>
+
+    <section id="gallery" class="section">
+      <div class="container">
+        <div class="section-title"><h2>Gallery</h2><p>Real moments captured by PhotoHire India photographers.</p></div>
+        <div id="galleryFilters" class="gallery-filters"></div>
+        <div id="galleryGrid" class="gallery-grid"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-title"><h2>Testimonials</h2><p>Loved by families, brands and creators.</p></div>
+        <div class="testimonial-wrap glass">
+          <button id="prevTestimonial" class="icon-btn">◀</button>
+          <div id="testimonialSlider" class="testimonial-slider"></div>
+          <button id="nextTestimonial" class="icon-btn">▶</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <div class="container">
+        <div class="section-title"><h2>Pricing Plans</h2><p>Transparent packages for every event size.</p></div>
+        <div class="pricing-grid" id="pricingGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-title"><h2>AI Recommendation</h2><p>Smart style assistant for quicker matching.</p></div>
+        <div class="glass ai-box">
+          <input id="aiPrompt" type="text" placeholder="Describe your event vibe..." />
+          <button id="aiSuggestBtn" class="btn btn-primary">Get Recommendations</button>
+          <p id="aiOutput">Try: "Royal wedding in Jaipur with candid moments".</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-title"><h2>FAQ</h2><p>Quick answers before you book.</p></div>
+        <div id="faqList" class="faq-list"></div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container contact-grid">
+        <div>
+          <div class="section-title"><h2>Contact Us</h2><p>We're here to help you book faster.</p></div>
+          <form id="contactForm" class="glass form-grid">
+            <input type="text" id="contactName" placeholder="Full Name" required />
+            <input type="email" id="contactEmail" placeholder="Email Address" required />
+            <textarea id="contactMessage" placeholder="Your message..." required></textarea>
+            <button class="btn btn-primary" type="submit">Send Message</button>
+          </form>
+          <div class="contact-meta">
+            <p>📍 BKC, Mumbai, Maharashtra, India</p>
+            <p>📧 hello@photohireindia.in</p>
+            <p>📞 +91 98765 43210</p>
+          </div>
+        </div>
+        <iframe title="Google Maps" src="https://maps.google.com/maps?q=Bandra%20Kurla%20Complex%20Mumbai&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>PhotoHire India</h3>
+        <p>India's modern marketplace to hire photographers for every moment.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <a href="#home">Home</a><a href="#photographers">Photographers</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <a href="#services">Wedding</a><a href="#services">Fashion</a><a href="#services">Drone</a><a href="#services">Corporate</a>
+      </div>
+      <div>
+        <h4>Popular Cities</h4>
+        <a href="#">Mumbai</a><a href="#">Delhi</a><a href="#">Bangalore</a><a href="#">Goa</a>
+      </div>
+      <form id="newsletterForm" class="newsletter">
+        <h4>Newsletter</h4>
+        <input type="email" id="newsletterEmail" placeholder="Enter your email" required />
+        <button class="btn btn-primary" type="submit">Subscribe</button>
+      </form>
+    </div>
+    <p class="copy">© 2026 PhotoHire India. All rights reserved.</p>
+  </footer>
+
+  <button id="backTop" class="back-top">↑</button>
+  <a href="https://wa.me/919876543210" target="_blank" rel="noreferrer" class="whatsapp-float">💬</a>
+  <div id="toast" class="toast"></div>
+
+  <div id="profileModal" class="modal hidden"><div class="modal-content" id="profileContent"></div></div>
+  <div id="bookingModal" class="modal hidden"><div class="modal-content" id="bookingContent"></div></div>
+  <div id="authModal" class="modal hidden"><div class="modal-content" id="authContent"></div></div>
+  <div id="lightboxModal" class="modal hidden"><div class="modal-content lightbox-content"><img id="lightboxImage" alt="Gallery image" /></div></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
